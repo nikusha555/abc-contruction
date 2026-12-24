@@ -1,0 +1,122 @@
+<footer class="footer" id="site-footer">
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="container footer__main">
+    <div class="footer__brand">
+      <a routerLink="/" class="footer__logo" [attr.aria-label]="'header.homeLink' | translate">
+        <img
+          src="/brand/abc-logo-320.webp"
+          srcset="/brand/abc-logo-320.webp 320w, /brand/abc-logo-640.webp 640w"
+          sizes="220px"
+          width="220"
+          height="158"
+          loading="lazy"
+          [alt]="'common.logoAlt' | translate"
+        />
+      </a>
+      <p class="footer__about">{{ 'footer.description' | translate }}</p>
+      <a class="btn btn--primary btn--sm" routerLink="/contact">{{
+        'common.requestQuote' | translate
+      }}</a>
+    </div>
+
+    <nav class="footer__col" [attr.aria-labelledby]="'footer-nav-title'">
+      <h2 class="footer__title" id="footer-nav-title">{{ 'footer.navigation' | translate }}</h2>
+      <ul role="list">
+        @for (item of nav; track item.path) {
+          <li>
+            <a [routerLink]="item.path">{{ item.labelKey | translate }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <nav class="footer__col" [attr.aria-labelledby]="'footer-services-title'">
+      <h2 class="footer__title" id="footer-services-title">{{ 'footer.services' | translate }}</h2>
+      <ul role="list">
+        @for (service of services; track service.slug) {
+          <li>
+            <a [routerLink]="['/services', service.slug]">{{
+              'services.items.' + service.key + '.title' | translate
+            }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="footer__title">{{ 'footer.contact' | translate }}</h2>
+      <ul role="list" class="footer__contact">
+        <li>
+          <lucide-icon [img]="icons.Phone" [size]="18" aria-hidden="true" />
+          <span>
+            <span class="footer__label">{{ 'contact.info.phone' | translate }}</span>
+            @if (site.contact.phone; as phone) {
+              <a [href]="'tel:' + phone">{{ phone }}</a>
+            } @else {
+              <span class="footer__pending">{{ 'common.toBePublished' | translate }}</span>
+            }
+          </span>
+        </li>
+        <li>
+          <lucide-icon [img]="icons.Mail" [size]="18" aria-hidden="true" />
+          <span>
+            <span class="footer__label">{{ 'contact.info.email' | translate }}</span>
+            @if (site.contact.email; as email) {
+              <a [href]="'mailto:' + email">{{ email }}</a>
+            } @else {
+              <span class="footer__pending">{{ 'common.toBePublished' | translate }}</span>
+            }
+          </span>
+        </li>
+        <li>
+          <lucide-icon [img]="icons.MapPin" [size]="18" aria-hidden="true" />
+          <span>
+            <span class="footer__label">{{ 'contact.info.address' | translate }}</span>
+            @if (site.contact.address; as address) {
+              <span>{{ address }}</span>
+            } @else {
+              <span class="footer__pending">{{ 'common.toBePublished' | translate }}</span>
+            }
+          </span>
+        </li>
+      </ul>
+
+      <h2 class="footer__title footer__title--spaced">{{ 'footer.follow' | translate }}</h2>
+      <ul role="list" class="footer__social">
+        @for (social of site.social; track social.id) {
+          <li>
+            @if (social.url; as url) {
+              <a
+                [href]="url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="social.label"
+              >
+                <lucide-icon [img]="socialIcons[social.id]" [size]="18" aria-hidden="true" />
+              </a>
+            } @else {
+              <span
+                class="is-pending"
+                [attr.title]="social.label + ' — ' + ('common.comingSoon' | translate)"
+                [attr.aria-label]="social.label + ' — ' + ('common.comingSoon' | translate)"
+                role="img"
+              >
+                <lucide-icon [img]="socialIcons[social.id]" [size]="18" aria-hidden="true" />
+              </span>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>© {{ year }} ABC Construction. {{ 'footer.rights' | translate }}</p>
+      <div class="footer__bottom-links">
+        <a routerLink="/image-credits">{{ 'footer.credits' | translate }}</a>
+        <app-language-switcher variant="full" />
+      </div>
+    </div>
+  </div>
+</footer>

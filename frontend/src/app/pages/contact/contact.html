@@ -1,0 +1,260 @@
+<app-page-hero
+  eyebrow="contact.hero.eyebrow"
+  title="contact.hero.title"
+  lead="contact.hero.lead"
+  image="service-stormwater"
+  [breadcrumbs]="[{ label: 'nav.contact' }]"
+/>
+
+<section class="section section--white" aria-labelledby="form-title">
+  <div class="container layout">
+    <aside class="info" appReveal>
+      <p class="eyebrow eyebrow--on-dark">{{ 'contact.info.eyebrow' | translate }}</p>
+      <h2 class="info__title">{{ 'contact.info.title' | translate }}</h2>
+      <p class="info__text">{{ 'contact.info.text' | translate }}</p>
+
+      <ul class="info__list" role="list">
+        <li>
+          <span class="info__icon" aria-hidden="true"
+            ><lucide-icon [img]="icons.Phone" [size]="20"
+          /></span>
+          <span>
+            <span class="info__label">{{ 'contact.info.phone' | translate }}</span>
+            @if (site.contact.phone; as phone) {
+              <a [href]="'tel:' + phone">{{ phone }}</a>
+            } @else {
+              <span class="info__pending">{{ 'common.toBePublished' | translate }}</span>
+            }
+          </span>
+        </li>
+        <li>
+          <span class="info__icon" aria-hidden="true"
+            ><lucide-icon [img]="icons.Mail" [size]="20"
+          /></span>
+          <span>
+            <span class="info__label">{{ 'contact.info.email' | translate }}</span>
+            @if (site.contact.email; as email) {
+              <a [href]="'mailto:' + email">{{ email }}</a>
+            } @else {
+              <span class="info__pending">{{ 'common.toBePublished' | translate }}</span>
+            }
+          </span>
+        </li>
+        <li>
+          <span class="info__icon" aria-hidden="true"
+            ><lucide-icon [img]="icons.MapPin" [size]="20"
+          /></span>
+          <span>
+            <span class="info__label">{{ 'contact.info.address' | translate }}</span>
+            @if (site.contact.address; as address) {
+              <span>{{ address }}</span>
+            } @else {
+              <span class="info__pending">{{ 'common.toBePublished' | translate }}</span>
+            }
+          </span>
+        </li>
+      </ul>
+
+      <div class="info__areas">
+        <p class="info__label">{{ 'contact.info.areas' | translate }}</p>
+        <ul role="list">
+          @for (s of services; track s.slug) {
+            <li>{{ 'services.items.' + s.key + '.title' | translate }}</li>
+          }
+        </ul>
+      </div>
+      <div class="hazard info__hazard" aria-hidden="true"></div>
+    </aside>
+
+    <div class="form-wrap" appReveal [revealDelay]="120">
+      <p class="eyebrow">{{ 'contact.form.eyebrow' | translate }}</p>
+      <h2 class="form-title" id="form-title">{{ 'contact.form.title' | translate }}</h2>
+      <p class="form-intro">{{ 'contact.form.intro' | translate }}</p>
+
+      @if (state() === 'success') {
+        <div class="status status--success" role="status">
+          <lucide-icon [img]="icons.CircleCheck" [size]="28" aria-hidden="true" />
+          <div>
+            <p class="status__title">{{ 'contact.form.successTitle' | translate }}</p>
+            <p>{{ 'contact.form.successText' | translate }}</p>
+            <button type="button" class="btn btn--outline-dark btn--sm" (click)="reset()">
+              {{ 'contact.form.sendAnother' | translate }}
+            </button>
+          </div>
+        </div>
+      } @else {
+        <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="form__grid">
+            <div class="field" [class.field--invalid]="showError('fullName')">
+              <label class="field__label" for="fullName">
+                {{ 'contact.form.fullName' | translate
+                }}<span class="req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="fullName"
+                class="field__control"
+                formControlName="fullName"
+                autocomplete="name"
+                required
+                [attr.aria-invalid]="showError('fullName')"
+                [attr.aria-describedby]="showError('fullName') ? 'fullName-error' : null"
+              />
+              @if (showError('fullName')) {
+                <p class="field__error" id="fullName-error">
+                  {{ errorKey('fullName') | translate }}
+                </p>
+              }
+            </div>
+
+            <div class="field" [class.field--invalid]="showError('companyName')">
+              <label class="field__label" for="companyName">
+                {{ 'contact.form.companyName' | translate }}
+                <span class="field__optional">({{ 'contact.form.optional' | translate }})</span>
+              </label>
+              <input
+                id="companyName"
+                class="field__control"
+                formControlName="companyName"
+                autocomplete="organization"
+              />
+              @if (showError('companyName')) {
+                <p class="field__error">{{ errorKey('companyName') | translate }}</p>
+              }
+            </div>
+
+            <div class="field" [class.field--invalid]="showError('phone')">
+              <label class="field__label" for="phone">
+                {{ 'contact.form.phone' | translate }}<span class="req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="phone"
+                class="field__control"
+                type="tel"
+                formControlName="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                required
+                [attr.aria-invalid]="showError('phone')"
+                [attr.aria-describedby]="showError('phone') ? 'phone-error' : null"
+              />
+              @if (showError('phone')) {
+                <p class="field__error" id="phone-error">{{ errorKey('phone') | translate }}</p>
+              }
+            </div>
+
+            <div class="field" [class.field--invalid]="showError('email')">
+              <label class="field__label" for="email">
+                {{ 'contact.form.email' | translate }}<span class="req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="email"
+                class="field__control"
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                required
+                [attr.aria-invalid]="showError('email')"
+                [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+              />
+              @if (showError('email')) {
+                <p class="field__error" id="email-error">{{ errorKey('email') | translate }}</p>
+              }
+            </div>
+
+            <div class="field" [class.field--invalid]="showError('serviceType')">
+              <label class="field__label" for="serviceType">
+                {{ 'contact.form.serviceType' | translate
+                }}<span class="req" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="serviceType"
+                class="field__control"
+                formControlName="serviceType"
+                required
+                [attr.aria-invalid]="showError('serviceType')"
+                [attr.aria-describedby]="showError('serviceType') ? 'serviceType-error' : null"
+              >
+                <option value="" disabled>{{ 'contact.form.selectService' | translate }}</option>
+                @for (s of services; track s.slug) {
+                  <option [value]="s.slug">
+                    {{ 'services.items.' + s.key + '.title' | translate }}
+                  </option>
+                }
+                <option value="other">{{ 'contact.form.otherService' | translate }}</option>
+              </select>
+              @if (showError('serviceType')) {
+                <p class="field__error" id="serviceType-error">
+                  {{ errorKey('serviceType') | translate }}
+                </p>
+              }
+            </div>
+
+            <div class="field" [class.field--invalid]="showError('projectLocation')">
+              <label class="field__label" for="projectLocation">
+                {{ 'contact.form.projectLocation' | translate
+                }}<span class="req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="projectLocation"
+                class="field__control"
+                formControlName="projectLocation"
+                autocomplete="address-level2"
+                required
+                [attr.aria-invalid]="showError('projectLocation')"
+                [attr.aria-describedby]="
+                  showError('projectLocation') ? 'projectLocation-error' : null
+                "
+              />
+              @if (showError('projectLocation')) {
+                <p class="field__error" id="projectLocation-error">
+                  {{ errorKey('projectLocation') | translate }}
+                </p>
+              }
+            </div>
+
+            <div class="field field--full" [class.field--invalid]="showError('message')">
+              <label class="field__label" for="message">
+                {{ 'contact.form.message' | translate
+                }}<span class="req" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="message"
+                class="field__control"
+                formControlName="message"
+                rows="6"
+                required
+                [attr.aria-invalid]="showError('message')"
+                [attr.aria-describedby]="showError('message') ? 'message-error' : null"
+              ></textarea>
+              @if (showError('message')) {
+                <p class="field__error" id="message-error">{{ errorKey('message') | translate }}</p>
+              }
+            </div>
+          </div>
+
+          @if (state() === 'error') {
+            <div class="status status--error" role="alert">
+              <lucide-icon [img]="icons.CircleAlert" [size]="24" aria-hidden="true" />
+              <p>{{ 'contact.form.errorText' | translate }}</p>
+            </div>
+          }
+
+          <div class="form__foot">
+            <p class="form__required">{{ 'contact.form.requiredNote' | translate }}</p>
+            <button type="submit" class="btn btn--primary" [disabled]="state() === 'sending'">
+              {{
+                (state() === 'sending' ? 'contact.form.sending' : 'contact.form.submit') | translate
+              }}
+              <lucide-icon
+                class="btn__icon"
+                [img]="icons.ArrowRight"
+                [size]="18"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</section>

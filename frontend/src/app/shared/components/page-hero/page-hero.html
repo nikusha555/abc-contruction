@@ -1,0 +1,49 @@
+<section class="page-hero bg-grid" [class.page-hero--large]="size() === 'large'">
+  @if (image(); as img) {
+    <app-photo class="page-hero__photo" [image]="img" [priority]="true" sizes="100vw" />
+    <div class="page-hero__shade" aria-hidden="true"></div>
+  }
+
+  <div class="container page-hero__inner">
+    @if (breadcrumbs().length) {
+      <nav class="crumbs" [attr.aria-label]="'common.breadcrumb' | translate">
+        <ol role="list">
+          <li>
+            <a routerLink="/">{{ 'nav.home' | translate }}</a>
+          </li>
+          @for (crumb of breadcrumbs(); track $index; let last = $last) {
+            <li>
+              <lucide-icon [img]="ChevronRight" [size]="14" aria-hidden="true" />
+              @if (crumb.link && !last) {
+                <a [routerLink]="crumb.link">{{
+                  crumb.raw ? crumb.label : (crumb.label | translate)
+                }}</a>
+              } @else {
+                <span [attr.aria-current]="last ? 'page' : null">{{
+                  crumb.raw ? crumb.label : (crumb.label | translate)
+                }}</span>
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+    }
+
+    <div class="page-hero__content">
+      @if (eyebrow(); as eb) {
+        <p class="eyebrow eyebrow--on-dark page-hero__eyebrow">
+          @if (number(); as n) {
+            <span class="page-hero__num">{{ n }}</span>
+          }
+          {{ eb | translate }}
+        </p>
+      }
+      <h1 class="page-hero__title">{{ title() | translate }}</h1>
+      @if (lead(); as ld) {
+        <p class="page-hero__lead">{{ ld | translate }}</p>
+      }
+      <ng-content />
+    </div>
+  </div>
+  <div class="page-hero__rule" aria-hidden="true"></div>
+</section>

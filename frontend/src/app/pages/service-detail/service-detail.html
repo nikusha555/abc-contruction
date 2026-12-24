@@ -1,0 +1,130 @@
+@if (service(); as s) {
+  <app-page-hero
+    [number]="s.number"
+    eyebrow="servicesPage.serviceEyebrow"
+    [title]="'services.items.' + s.key + '.title'"
+    [lead]="'services.items.' + s.key + '.short'"
+    [image]="s.image"
+    size="large"
+    [breadcrumbs]="[
+      { label: 'nav.services', link: '/services' },
+      { label: 'services.items.' + s.key + '.title' },
+    ]"
+  />
+
+  <section class="section section--white">
+    <div class="container detail">
+      <div class="detail__main">
+        <section class="block" aria-labelledby="overview-title" appReveal>
+          <p class="eyebrow">{{ 'serviceDetail.overviewEyebrow' | translate }}</p>
+          <h2 class="block__title" id="overview-title">
+            {{ 'serviceDetail.overview' | translate }}
+          </h2>
+          <p class="block__lead">{{ 'services.items.' + s.key + '.description' | translate }}</p>
+        </section>
+
+        <figure class="detail__figure" appReveal="mask">
+          <app-photo
+            class="detail__photo"
+            [image]="s.image"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            [showNote]="true"
+          />
+        </figure>
+
+        <section class="block" aria-labelledby="scope-title" appReveal>
+          <h2 class="block__title" id="scope-title">{{ 'serviceDetail.scope' | translate }}</h2>
+          <ul class="check-list scope" role="list">
+            @for (item of 'services.items.' + s.key + '.scope' | translate; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+
+        <section class="block" aria-labelledby="approach-title" appReveal>
+          <h2 class="block__title" id="approach-title">
+            {{ 'serviceDetail.approach' | translate }}
+          </h2>
+          <p class="block__text">{{ 'serviceDetail.approachText' | translate }}</p>
+        </section>
+      </div>
+
+      <aside class="detail__aside" [attr.aria-label]="'serviceDetail.asideLabel' | translate">
+        <div class="quote-card">
+          <span class="quote-card__num" aria-hidden="true">{{ s.number }}</span>
+          <h2 class="quote-card__title">{{ 'serviceDetail.quoteTitle' | translate }}</h2>
+          <p class="quote-card__text">{{ 'serviceDetail.quoteText' | translate }}</p>
+          <a class="btn btn--primary" routerLink="/contact" [queryParams]="{ service: s.slug }">
+            {{ 'common.requestQuote' | translate }}
+            <lucide-icon
+              class="btn__icon"
+              [img]="icons.ArrowRight"
+              [size]="18"
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+
+        <nav class="other" [attr.aria-label]="'serviceDetail.otherServices' | translate">
+          <h2 class="other__title">{{ 'serviceDetail.otherServices' | translate }}</h2>
+          <ul role="list">
+            @for (o of others(); track o.slug) {
+              <li>
+                <a [routerLink]="['/services', o.slug]">
+                  <span class="index-num">{{ o.number }}</span>
+                  <span>{{ 'services.items.' + o.key + '.title' | translate }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </section>
+
+  @if (related().length) {
+    <section class="section section--light" aria-labelledby="related-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">{{ 'serviceDetail.relatedEyebrow' | translate }}</p>
+          <h2 class="section-title" id="related-title">
+            {{ 'serviceDetail.related' | translate }}
+          </h2>
+        </header>
+        <div class="related">
+          @for (p of related(); track p.slug) {
+            <app-project-card [project]="p" sizes="(min-width: 768px) 50vw, 100vw" appReveal />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <nav class="pager" [attr.aria-label]="'serviceDetail.pager' | translate">
+    <a class="pager__item" [routerLink]="['/services', previous().slug]">
+      <span class="pager__dir">
+        <lucide-icon [img]="icons.ArrowLeft" [size]="18" aria-hidden="true" />
+        {{ 'common.previous' | translate }}
+      </span>
+      <span class="pager__title">{{
+        'services.items.' + previous().key + '.title' | translate
+      }}</span>
+    </a>
+    <a class="pager__item pager__item--next" [routerLink]="['/services', next().slug]">
+      <span class="pager__dir">
+        {{ 'common.next' | translate }}
+        <lucide-icon [img]="icons.ArrowRight" [size]="18" aria-hidden="true" />
+      </span>
+      <span class="pager__title">{{ 'services.items.' + next().key + '.title' | translate }}</span>
+    </a>
+  </nav>
+
+  <app-cta-band />
+} @else {
+  <app-not-found-content
+    title="serviceDetail.notFoundTitle"
+    text="serviceDetail.notFoundText"
+    backLink="/services"
+    backLabel="common.backToServices"
+  />
+}

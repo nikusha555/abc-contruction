@@ -1,0 +1,72 @@
+<app-page-hero
+  eyebrow="newsPage.hero.eyebrow"
+  title="newsPage.hero.title"
+  lead="newsPage.hero.lead"
+  image="page-asphalt-truck"
+  [breadcrumbs]="[{ label: 'nav.news' }]"
+/>
+
+<section class="section section--white" aria-labelledby="news-list-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="news-list-title">{{ 'newsPage.listTitle' | translate }}</h2>
+
+    @if (articles.length) {
+      <div class="news-grid">
+        @for (article of articles; track article.slug; let first = $first) {
+          <article class="news-card" [class.news-card--lead]="first" appReveal>
+            <a [routerLink]="['/news', article.slug]" class="news-card__link">
+              @if (article.coverImage; as cover) {
+                <div class="news-card__media">
+                  <img [src]="cover" alt="" loading="lazy" />
+                </div>
+              }
+              <div class="news-card__body">
+                <time class="news-card__date" [attr.datetime]="article.publishedAt">
+                  {{ article.publishedAt | date: 'longDate' : undefined : language() }}
+                </time>
+                <h3 class="news-card__title">{{ article.title }}</h3>
+                <p class="news-card__excerpt">{{ article.excerpt }}</p>
+                <span class="link-arrow">
+                  {{ 'common.readMore' | translate }}
+                  <lucide-icon
+                    class="link-arrow__icon"
+                    [img]="icons.ArrowRight"
+                    [size]="18"
+                    aria-hidden="true"
+                  />
+                </span>
+              </div>
+            </a>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty" appReveal>
+        <div class="empty__icon" aria-hidden="true">
+          <lucide-icon [img]="icons.Newspaper" [size]="32" [strokeWidth]="1.5" />
+        </div>
+        <div class="empty__body">
+          <p class="eyebrow">{{ 'newsPage.empty.eyebrow' | translate }}</p>
+          <h3 class="empty__title">{{ 'newsPage.empty.title' | translate }}</h3>
+          <p class="empty__text">{{ 'newsPage.empty.text' | translate }}</p>
+          <div class="btn-row">
+            <a class="btn btn--dark" routerLink="/services">
+              {{ 'common.exploreServices' | translate }}
+              <lucide-icon
+                class="btn__icon"
+                [img]="icons.ArrowRight"
+                [size]="18"
+                aria-hidden="true"
+              />
+            </a>
+            <a class="btn btn--outline-dark" routerLink="/contact">{{
+              'common.contactUs' | translate
+            }}</a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<app-cta-band />

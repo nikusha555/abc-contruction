@@ -1,0 +1,117 @@
+@if (project(); as p) {
+  <app-page-hero
+    eyebrow="projectDetail.eyebrow"
+    [title]="'projects.showcase.' + p.key + '.title'"
+    [lead]="'projects.showcase.' + p.key + '.summary'"
+    [image]="p.images[0]"
+    size="large"
+    [breadcrumbs]="[
+      { label: 'nav.projects', link: '/projects' },
+      { label: 'projects.showcase.' + p.key + '.title' },
+    ]"
+  />
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="notice" role="note">
+        <lucide-icon [img]="icons.Info" [size]="20" aria-hidden="true" />
+        <p>{{ 'projectDetail.notice' | translate }}</p>
+      </div>
+
+      <div class="layout">
+        <dl class="facts" appReveal>
+          <div class="facts__row">
+            <dt>{{ 'projectDetail.category' | translate }}</dt>
+            <dd>
+              @if (service(); as s) {
+                <a [routerLink]="['/services', s.slug]">{{
+                  'services.items.' + s.key + '.title' | translate
+                }}</a>
+              }
+            </dd>
+          </div>
+          <div class="facts__row">
+            <dt>{{ 'projectDetail.type' | translate }}</dt>
+            <dd>{{ 'projectDetail.typeValue' | translate }}</dd>
+          </div>
+          <div class="facts__row">
+            <dt>{{ 'projectDetail.photos' | translate }}</dt>
+            <dd>{{ 'projectDetail.photosValue' | translate }}</dd>
+          </div>
+        </dl>
+
+        <div class="body" appReveal [revealDelay]="100">
+          <h2 class="body__title">{{ 'projectDetail.aboutWork' | translate }}</h2>
+          <p class="body__lead">{{ 'projects.showcase.' + p.key + '.description' | translate }}</p>
+          @if (service(); as s) {
+            <p class="body__text">{{ 'services.items.' + s.key + '.description' | translate }}</p>
+            <a class="link-arrow" [routerLink]="['/services', s.slug]">
+              {{ 'common.exploreService' | translate }}
+              <lucide-icon
+                class="link-arrow__icon"
+                [img]="icons.ArrowRight"
+                [size]="18"
+                aria-hidden="true"
+              />
+            </a>
+          }
+        </div>
+      </div>
+
+      @if (gallery().length) {
+        <section class="gallery" aria-labelledby="gallery-title">
+          <h2 class="visually-hidden" id="gallery-title">
+            {{ 'projectDetail.gallery' | translate }}
+          </h2>
+          @for (img of gallery(); track img; let i = $index) {
+            <app-photo
+              class="gallery__item"
+              [class.gallery__item--wide]="i === 0"
+              [image]="img"
+              [sizes]="
+                i === 0 ? '(min-width: 768px) 66vw, 100vw' : '(min-width: 768px) 33vw, 100vw'
+              "
+              [showNote]="true"
+              appReveal="mask"
+              [revealDelay]="i * 120"
+            />
+          }
+        </section>
+      }
+    </div>
+  </section>
+
+  <section class="section section--light" aria-labelledby="more-title">
+    <div class="container">
+      <header class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow">{{ 'projectDetail.moreEyebrow' | translate }}</p>
+          <h2 class="section-title" id="more-title">{{ 'projectDetail.more' | translate }}</h2>
+        </div>
+        <a class="link-arrow more-link" routerLink="/projects">
+          {{ 'common.viewAllProjects' | translate }}
+          <lucide-icon
+            class="link-arrow__icon"
+            [img]="icons.ArrowRight"
+            [size]="18"
+            aria-hidden="true"
+          />
+        </a>
+      </header>
+      <div class="related">
+        @for (r of related(); track r.slug) {
+          <app-project-card [project]="r" sizes="(min-width: 768px) 50vw, 100vw" appReveal />
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-cta-band />
+} @else {
+  <app-not-found-content
+    title="projectDetail.notFoundTitle"
+    text="projectDetail.notFoundText"
+    backLink="/projects"
+    backLabel="common.backToProjects"
+  />
+}

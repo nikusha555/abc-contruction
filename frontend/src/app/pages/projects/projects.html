@@ -1,0 +1,70 @@
+<app-page-hero
+  eyebrow="projectsPage.hero.eyebrow"
+  title="projectsPage.hero.title"
+  lead="projectsPage.hero.lead"
+  image="showcase-road-roller"
+  [breadcrumbs]="[{ label: 'nav.projects' }]"
+/>
+
+<section class="section section--white" aria-labelledby="portfolio-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="portfolio-title">{{ 'projectsPage.listTitle' | translate }}</h2>
+
+    <div class="notice" role="note">
+      <lucide-icon [img]="Info" [size]="20" aria-hidden="true" />
+      <p>{{ 'projectsPage.notice' | translate }}</p>
+    </div>
+
+    <div class="filters" role="group" [attr.aria-label]="'projectsPage.filterLabel' | translate">
+      <button
+        type="button"
+        class="chip"
+        [class.is-active]="filter() === null"
+        [attr.aria-pressed]="filter() === null"
+        (click)="select(null)"
+      >
+        {{ 'projectsPage.filterAll' | translate }}
+      </button>
+      @for (service of services; track service.key) {
+        <button
+          type="button"
+          class="chip"
+          [class.is-active]="filter() === service.key"
+          [attr.aria-pressed]="filter() === service.key"
+          (click)="select(service.key)"
+        >
+          {{ 'services.items.' + service.key + '.title' | translate }}
+        </button>
+      }
+    </div>
+
+    <p class="visually-hidden" aria-live="polite">
+      {{ 'projectsPage.resultCount' | translate: { count: projects().length } }}
+    </p>
+
+    @if (projects().length) {
+      <div class="grid">
+        @for (project of projects(); track project.slug; let i = $index) {
+          <app-project-card
+            class="grid__item"
+            [project]="project"
+            [shape]="shapes[i % shapes.length]"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            appReveal
+            [revealDelay]="(i % 2) * 110"
+          />
+        }
+      </div>
+    } @else {
+      <div class="empty">
+        <p class="empty__title">{{ 'projectsPage.emptyTitle' | translate }}</p>
+        <p class="empty__text">{{ 'projectsPage.emptyText' | translate }}</p>
+        <button type="button" class="btn btn--outline-dark" (click)="select(null)">
+          {{ 'projectsPage.filterAll' | translate }}
+        </button>
+      </div>
+    }
+  </div>
+</section>
+
+<app-cta-band />

@@ -1,0 +1,104 @@
+<app-page-hero
+  eyebrow="about.hero.eyebrow"
+  title="about.hero.title"
+  lead="about.hero.lead"
+  image="intro-street-excavation"
+  size="large"
+  [breadcrumbs]="[{ label: 'nav.about' }]"
+/>
+
+<!-- Who we are -->
+<section class="section section--white" aria-labelledby="who-title">
+  <div class="container who">
+    <div class="who__head" appReveal>
+      <p class="eyebrow">{{ 'about.who.eyebrow' | translate }}</p>
+      <h2 class="section-title" id="who-title">{{ 'about.who.title' | translate }}</h2>
+    </div>
+    <div class="who__body prose prose--lead" appReveal [revealDelay]="100">
+      <p>{{ 'about.who.text1' | translate }}</p>
+      <p>{{ 'about.who.text2' | translate }}</p>
+      <p>{{ 'about.who.text3' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="container who__media">
+    <app-photo
+      class="who__photo who__photo--a"
+      image="showcase-asphalt-paver"
+      sizes="(min-width: 768px) 60vw, 100vw"
+      [showNote]="true"
+      appReveal="mask"
+    />
+    <app-photo
+      class="who__photo who__photo--b"
+      image="service-water-supply"
+      sizes="(min-width: 768px) 36vw, 100vw"
+      [showNote]="true"
+      appReveal="mask"
+      [revealDelay]="150"
+    />
+  </div>
+</section>
+
+<!-- Fields of work -->
+<section class="section section--light" aria-labelledby="fields-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div class="stack" appReveal>
+        <p class="eyebrow">{{ 'about.fields.eyebrow' | translate }}</p>
+        <h2 class="section-title" id="fields-title">{{ 'about.fields.title' | translate }}</h2>
+      </div>
+      <p class="section-lead" appReveal [revealDelay]="100">
+        {{ 'about.fields.text' | translate }}
+      </p>
+    </header>
+
+    <ol class="fields" role="list">
+      @for (service of services; track service.slug; let i = $index) {
+        <li appReveal [revealDelay]="(i % 3) * 70">
+          <a class="field-row" [routerLink]="['/services', service.slug]">
+            <span class="field-row__num">{{ service.number }}</span>
+            <span class="field-row__title">{{
+              'services.items.' + service.key + '.title' | translate
+            }}</span>
+            <span class="field-row__text">{{
+              'services.items.' + service.key + '.short' | translate
+            }}</span>
+            <span class="field-row__go" aria-hidden="true">
+              <lucide-icon [img]="ArrowUpRight" [size]="22" />
+            </span>
+          </a>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<app-values-section />
+
+<!-- How we work -->
+<section class="section section--white" aria-labelledby="process-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div class="stack" appReveal>
+        <p class="eyebrow">{{ 'about.process.eyebrow' | translate }}</p>
+        <h2 class="section-title" id="process-title">{{ 'about.process.title' | translate }}</h2>
+      </div>
+      <p class="section-lead" appReveal [revealDelay]="100">
+        {{ 'about.process.text' | translate }}
+      </p>
+    </header>
+
+    <ol class="steps" role="list">
+      @for (step of steps; track step; let i = $index) {
+        <li class="step" appReveal [revealDelay]="i * 100">
+          <span class="step__num">0{{ i + 1 }}</span>
+          <h3 class="step__title">{{ 'about.process.steps.' + step + '.title' | translate }}</h3>
+          <p class="step__text">{{ 'about.process.steps.' + step + '.text' | translate }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<app-cta-band />

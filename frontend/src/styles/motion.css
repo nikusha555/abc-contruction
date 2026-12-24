@@ -1,0 +1,77 @@
+/*
+ * Scroll reveal. Content is only hidden once JS has enabled reveal
+ * (html.reveal-ready), so it stays visible without JS and in SSR output.
+ */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal='fade'] {
+  transform: none;
+}
+
+/* Mask: the observed element itself stays unclipped (a fully clipped element never
+   intersects), its children are wiped in instead. */
+.reveal-ready [data-reveal='mask'] {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-ready [data-reveal='mask'] > * {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.1s var(--ease-in-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-ready [data-reveal='mask'].is-revealed > * {
+  clip-path: inset(0 0 0 0);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal='mask'] > * {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}

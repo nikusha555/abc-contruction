@@ -1,0 +1,82 @@
+<header class="header" [class.is-solid]="scrolled() || menuOpen()" [class.is-open]="menuOpen()">
+  <div class="header__bar container">
+    <a class="header__brand" routerLink="/" [attr.aria-label]="'header.homeLink' | translate">
+      <img
+        src="/brand/abc-logo-160.webp"
+        srcset="/brand/abc-logo-160.webp 160w, /brand/abc-logo-320.webp 320w"
+        sizes="92px"
+        width="92"
+        height="66"
+        [alt]="'common.logoAlt' | translate"
+      />
+    </a>
+
+    <nav class="header__nav" [attr.aria-label]="'header.mainNav' | translate">
+      <ul role="list">
+        @for (item of nav; track item.path) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: item.exact }"
+              ariaCurrentWhenActive="page"
+              >{{ item.labelKey | translate }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <app-language-switcher class="header__lang" />
+      <a class="btn btn--primary btn--sm header__cta" routerLink="/contact">
+        {{ 'common.requestQuote' | translate }}
+      </a>
+      <button
+        type="button"
+        class="header__toggle"
+        aria-controls="mobile-menu"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="(menuOpen() ? 'header.closeMenu' : 'header.openMenu') | translate"
+        (click)="toggleMenu()"
+      >
+        <span class="burger" aria-hidden="true"><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="mobile-menu"
+    [class.is-open]="menuOpen()"
+    [attr.inert]="menuOpen() ? null : ''"
+    [attr.aria-hidden]="!menuOpen()"
+  >
+    <div class="mobile-menu__inner container">
+      <nav [attr.aria-label]="'header.mainNav' | translate">
+        <ol class="mobile-menu__list" role="list">
+          @for (item of nav; track item.path; let i = $index) {
+            <li [style.--i]="i">
+              <a
+                [routerLink]="item.path"
+                routerLinkActive="is-active"
+                [routerLinkActiveOptions]="{ exact: item.exact }"
+                ariaCurrentWhenActive="page"
+              >
+                <span class="mobile-menu__num">0{{ i + 1 }}</span>
+                <span>{{ item.labelKey | translate }}</span>
+              </a>
+            </li>
+          }
+        </ol>
+      </nav>
+      <div class="mobile-menu__footer">
+        <app-language-switcher variant="full" />
+        <a class="btn btn--primary" routerLink="/contact">
+          {{ 'common.requestQuote' | translate }}
+          <lucide-icon class="btn__icon" [img]="icons.ArrowRight" [size]="18" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

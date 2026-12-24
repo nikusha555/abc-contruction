@@ -1,0 +1,76 @@
+<app-page-hero
+  eyebrow="servicesPage.hero.eyebrow"
+  title="servicesPage.hero.title"
+  lead="servicesPage.hero.lead"
+  image="service-road"
+  [breadcrumbs]="[{ label: 'nav.services' }]"
+/>
+
+<nav class="svc-index" [attr.aria-label]="'servicesPage.indexLabel' | translate">
+  <div class="container">
+    <ol role="list">
+      @for (service of services; track service.slug) {
+        <li>
+          <a routerLink="/services" [fragment]="service.slug">
+            <span class="svc-index__num">{{ service.number }}</span>
+            {{ 'services.items.' + service.key + '.title' | translate }}
+          </a>
+        </li>
+      }
+    </ol>
+  </div>
+</nav>
+
+<section class="section section--white" aria-labelledby="svc-list-title">
+  <h2 class="visually-hidden" id="svc-list-title">{{ 'servicesPage.listTitle' | translate }}</h2>
+  <div class="container svc-list">
+    @for (service of services; track service.slug; let odd = $odd) {
+      <article
+        class="svc"
+        [class.svc--flip]="odd"
+        [id]="service.slug"
+        [attr.aria-labelledby]="service.slug + '-title'"
+      >
+        <div class="svc__media" appReveal="mask">
+          <app-photo
+            class="svc__photo"
+            [image]="service.image"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            [showNote]="true"
+          />
+          <span class="svc__bignum" aria-hidden="true">{{ service.number }}</span>
+        </div>
+        <div class="svc__body" appReveal [revealDelay]="120">
+          <p class="eyebrow">{{ 'servicesPage.serviceLabel' | translate }} {{ service.number }}</p>
+          <h3 class="svc__title" [id]="service.slug + '-title'">
+            {{ 'services.items.' + service.key + '.title' | translate }}
+          </h3>
+          <p class="svc__lead">{{ 'services.items.' + service.key + '.short' | translate }}</p>
+          <p class="svc__text">
+            {{ 'services.items.' + service.key + '.description' | translate }}
+          </p>
+          <ul class="check-list svc__scope" role="list">
+            @for (item of 'services.items.' + service.key + '.scope' | translate; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--dark" [routerLink]="['/services', service.slug]">
+              {{ 'common.exploreService' | translate }}
+              <lucide-icon class="btn__icon" [img]="ArrowRight" [size]="18" aria-hidden="true" />
+            </a>
+            <a
+              class="btn btn--outline-dark"
+              routerLink="/contact"
+              [queryParams]="{ service: service.slug }"
+            >
+              {{ 'common.requestQuote' | translate }}
+            </a>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<app-cta-band />

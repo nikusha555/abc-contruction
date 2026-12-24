@@ -1,0 +1,17 @@
+<a class="tile__link" [routerLink]="['/services', service().slug]">
+  <app-photo class="tile__media" [image]="service().image" [sizes]="sizes()" />
+  <div class="tile__body">
+    <div class="tile__top">
+      <span class="tile__num">{{ service().number }}</span>
+      <span class="tile__icon" aria-hidden="true">
+        <lucide-icon [img]="service().icon" [size]="22" [strokeWidth]="1.75" />
+      </span>
+    </div>
+    <h3 class="tile__title">{{ 'services.items.' + service().key + '.title' | translate }}</h3>
+    <p class="tile__text">{{ 'services.items.' + service().key + '.short' | translate }}</p>
+    <span class="link-arrow tile__more">
+      {{ 'common.exploreService' | translate }}
+      <lucide-icon class="link-arrow__icon" [img]="ArrowUpRight" [size]="18" aria-hidden="true" />
+    </span>
+  </div>
+</a>

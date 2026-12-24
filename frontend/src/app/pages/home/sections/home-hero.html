@@ -1,0 +1,46 @@
+<section class="hero" aria-labelledby="hero-title">
+  <app-photo class="hero__photo" image="hero-night-excavator" [priority]="true" sizes="100vw" />
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow">
+        <span class="hero__eyebrow-mark" aria-hidden="true"></span>
+        {{ 'hero.eyebrow' | translate }}
+      </p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line">{{ 'hero.titleLine1' | translate }}</span>
+        <span class="hero__line hero__line--accent">{{ 'hero.titleLine2' | translate }}</span>
+      </h1>
+      <p class="hero__text">{{ 'hero.text' | translate }}</p>
+      <div class="btn-row hero__actions">
+        <a class="btn btn--primary" routerLink="/services">
+          {{ 'common.exploreServices' | translate }}
+          <lucide-icon class="btn__icon" [img]="icons.ArrowRight" [size]="18" aria-hidden="true" />
+        </a>
+        <a class="btn btn--outline-light" routerLink="/contact">{{
+          'common.contactUs' | translate
+        }}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__bottom">
+    <div class="container hero__bottom-inner">
+      <ul class="hero__areas" role="list" [attr.aria-label]="'hero.areasLabel' | translate">
+        @for (service of services; track service.slug) {
+          <li>
+            <a [routerLink]="['/services', service.slug]">
+              <span class="hero__area-num">{{ service.number }}</span>
+              <span>{{ 'services.items.' + service.key + '.title' | translate }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+      <a class="hero__scroll" href="#intro" [attr.aria-label]="'hero.scroll' | translate">
+        <lucide-icon [img]="icons.ArrowDown" [size]="18" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+  <p class="hero__note">{{ 'common.illustrativePhoto' | translate }}</p>
+</section>

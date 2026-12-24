@@ -1,0 +1,141 @@
+.svc-index {
+  position: sticky;
+  top: calc(var(--header-h) - 12px);
+  z-index: 10;
+  background: var(--color-graphite);
+  color: var(--color-white);
+  border-bottom: 1px solid var(--color-line-dark);
+}
+
+.svc-index ol {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.svc-index ol::-webkit-scrollbar {
+  display: none;
+}
+
+.svc-index li {
+  flex: none;
+}
+
+.svc-index li + li {
+  border-left: 1px solid var(--color-line-dark);
+}
+
+.svc-index a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1.125rem 1.25rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  color: rgb(255 255 255 / 0.78);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.svc-index li:first-child a {
+  padding-left: 0;
+}
+
+.svc-index a:hover {
+  color: var(--color-white);
+  background: rgb(255 255 255 / 0.05);
+}
+
+.svc-index__num {
+  font-family: var(--font-latin);
+  font-weight: 700;
+  color: var(--color-yellow);
+}
+
+@media (max-width: 1023px) {
+  .svc-index {
+    position: static;
+  }
+}
+
+.svc-list {
+  display: grid;
+  gap: clamp(5rem, 3rem + 7vw, 9rem);
+}
+
+.svc {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  scroll-margin-top: calc(var(--header-h) + 5rem);
+}
+
+@media (min-width: 1024px) {
+  .svc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5rem;
+  }
+  .svc--flip .svc__media {
+    order: 2;
+  }
+}
+
+.svc__media {
+  position: relative;
+}
+
+.svc__photo {
+  aspect-ratio: 5 / 4;
+}
+
+.svc__bignum {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  background: var(--color-yellow);
+  font-family: var(--font-latin);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.svc__body {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.svc__title {
+  font-size: var(--fs-h2);
+  max-width: 18ch;
+}
+
+.svc__lead {
+  font-size: var(--fs-lead);
+  font-weight: 500;
+}
+
+.svc__text {
+  color: var(--color-text-muted);
+}
+
+.svc__scope {
+  width: 100%;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--color-border);
+  font-size: var(--fs-small);
+}
+
+@media (min-width: 640px) {
+  .svc__scope {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+}

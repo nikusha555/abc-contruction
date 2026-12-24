@@ -1,0 +1,440 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "news": "News",
+    "contact": "Contact"
+  },
+  "common": {
+    "requestQuote": "Request a Quote",
+    "exploreServices": "Explore Our Services",
+    "contactUs": "Contact Us",
+    "learnMore": "Learn More",
+    "exploreService": "Explore Service",
+    "viewAllProjects": "View All Projects",
+    "allServices": "All services",
+    "readMore": "Read more",
+    "backToServices": "Back to services",
+    "backToProjects": "Back to projects",
+    "backToNews": "Back to news",
+    "previous": "Previous",
+    "next": "Next",
+    "illustrativePhoto": "Illustrative photo",
+    "toBePublished": "Will be published soon",
+    "comingSoon": "coming soon",
+    "skipToContent": "Skip to content",
+    "breadcrumb": "Breadcrumb",
+    "logoAlt": "ABC Construction logo"
+  },
+  "header": {
+    "homeLink": "ABC Construction — home page",
+    "mainNav": "Main navigation",
+    "language": "Select language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "eyebrow": "Infrastructure & civil engineering works",
+    "titleLine1": "Building the future.",
+    "titleLine2": "Connecting infrastructure.",
+    "text": "Professional engineering and infrastructure solutions built around quality, reliability, and precision.",
+    "areasLabel": "Service areas",
+    "scroll": "Scroll to content"
+  },
+  "intro": {
+    "eyebrow": "About ABC Construction",
+    "title": "Infrastructure works — from underground networks to finished surfaces.",
+    "text1": "ABC Construction carries out external engineering networks and road infrastructure works: sewerage, stormwater drainage and drinking water supply networks, road construction, curbstone installation and paving.",
+    "text2": "Works are carried out in accordance with the approved design and applicable construction standards, with attention to quality at every stage.",
+    "caption": "Six service areas across underground and surface infrastructure."
+  },
+  "servicesSection": {
+    "eyebrow": "What we do",
+    "title": "Our services",
+    "text": "Six specialised service areas covering external engineering networks and road infrastructure."
+  },
+  "services": {
+    "items": {
+      "sewerage": {
+        "title": "External Sewerage Networks",
+        "short": "Construction of external sewerage networks, including pipelines, manholes and connections.",
+        "description": "Installation of external gravity and pressure sewerage pipelines, manholes and connections to the main network, carried out in accordance with the approved design and applicable construction standards.",
+        "scope": [
+          "Gravity sewerage pipelines",
+          "Pressure sewerage pipelines",
+          "Construction of manholes",
+          "Connections to the main network"
+        ]
+      },
+      "stormwater": {
+        "title": "Stormwater Drainage Systems",
+        "short": "Construction of stormwater drainage systems for the collection and discharge of surface water.",
+        "description": "Installation of storm sewers, rainwater inlets, drainage channels and manholes that collect surface runoff from roads, yards and building sites and convey it safely away, in accordance with the approved design.",
+        "scope": [
+          "Storm sewer pipelines",
+          "Rainwater inlets",
+          "Drainage channels",
+          "Manholes and surface runoff discharge"
+        ]
+      },
+      "waterSupply": {
+        "title": "Drinking Water Supply Networks",
+        "short": "Construction of drinking water supply networks, from water mains to service connections.",
+        "description": "Installation of water mains and distribution pipelines, valve chambers and service connections for a reliable drinking water supply, with pressure testing and disinfection before commissioning.",
+        "scope": [
+          "Water mains",
+          "Distribution pipelines",
+          "Valve chambers",
+          "Service connections",
+          "Pressure testing and disinfection"
+        ]
+      },
+      "road": {
+        "title": "Road Construction",
+        "short": "Construction and reconstruction of roads, from subgrade preparation to asphalt surfacing.",
+        "description": "Earthworks, subgrade preparation, sub-base and base courses and asphalt concrete pavement for roads, streets and driveways, carried out in accordance with the approved design and applicable road construction standards.",
+        "scope": [
+          "Earthworks",
+          "Subgrade preparation",
+          "Sub-base and base courses",
+          "Asphalt concrete pavement"
+        ]
+      },
+      "curbstone": {
+        "title": "Curbstone Installation",
+        "short": "Installation of road and garden curbstones on a concrete base.",
+        "description": "Setting out and installation of road and garden curbstones on a concrete base to define the edges of carriageways, sidewalks, parking areas and landscaped zones.",
+        "scope": [
+          "Setting out",
+          "Concrete base preparation",
+          "Road curbstones",
+          "Garden curbstones"
+        ]
+      },
+      "paving": {
+        "title": "Paving Works",
+        "short": "Paving of sidewalks, squares, yards and parking areas with paving stones and slabs.",
+        "description": "Base preparation and laying of concrete paving stones and slabs for sidewalks, pedestrian zones, squares, yards and parking areas, with proper drainage slopes and a durable surface.",
+        "scope": [
+          "Base preparation",
+          "Concrete paving stones",
+          "Paving slabs",
+          "Drainage slopes"
+        ]
+      }
+    }
+  },
+  "values": {
+    "eyebrow": "Why ABC Construction",
+    "title": "A focused, professional approach to infrastructure.",
+    "text": "We concentrate on our field — engineering networks and road infrastructure — and approach every stage of work with care.",
+    "items": {
+      "expertise": {
+        "title": "Infrastructure focus",
+        "text": "Our work is concentrated on external engineering networks and road infrastructure — the field we specialise in."
+      },
+      "comprehensive": {
+        "title": "Comprehensive scope",
+        "text": "From underground pipelines to curbstones and paved surfaces, related works can be carried out by one contractor."
+      },
+      "execution": {
+        "title": "Professional execution",
+        "text": "Works are planned and carried out in accordance with the approved design and applicable standards."
+      },
+      "quality": {
+        "title": "Quality-oriented approach",
+        "text": "Attention to materials, workmanship and finishing at every stage of the work."
+      }
+    }
+  },
+  "projectsSection": {
+    "eyebrow": "Portfolio",
+    "title": "Featured work",
+    "text": "Examples of the types of infrastructure works we carry out.",
+    "note": "The photographs shown are illustrative and do not depict completed ABC Construction projects. Our project portfolio will be published soon."
+  },
+  "projects": {
+    "showcase": {
+      "asphaltPaving": {
+        "title": "Asphalt paving works",
+        "summary": "Illustrative example of asphalt surface laying for roads and streets.",
+        "description": "Laying of asphalt concrete pavement with a paver, followed by compaction — the final stage of road construction."
+      },
+      "utilityTrench": {
+        "title": "Utility trench works",
+        "summary": "Illustrative example of excavation for underground engineering networks.",
+        "description": "Excavation of trenches for underground pipelines, followed by pipe installation, backfilling and surface restoration."
+      },
+      "compaction": {
+        "title": "Surface compaction",
+        "summary": "Illustrative example of compaction works on road layers.",
+        "description": "Compaction of base courses and asphalt layers with rollers to achieve the required density and an even surface."
+      },
+      "culvert": {
+        "title": "Culvert installation",
+        "summary": "Illustrative example of large-diameter pipe installation for stormwater drainage.",
+        "description": "Installation of large-diameter pipes and culverts that convey surface water safely beneath roads and sites."
+      },
+      "curbEdge": {
+        "title": "Curb and edge works",
+        "summary": "Illustrative example of curbstone installation along roads and sidewalks.",
+        "description": "Setting out and installation of curbstones on a concrete base to form clean, durable edges for roads and sidewalks."
+      },
+      "pavedSurfaces": {
+        "title": "Paved pedestrian surfaces",
+        "summary": "Illustrative example of paving with concrete paving stones.",
+        "description": "Base preparation and laying of paving stones for sidewalks, squares and yards, with proper drainage slopes."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Cooperation",
+    "title": "Let's build something together.",
+    "text": "Tell us about your project and the works you need — we will review your request and get back to you."
+  },
+  "footer": {
+    "description": "External engineering networks and road infrastructure: sewerage, stormwater drainage, water supply, road construction, curbstone installation and paving.",
+    "navigation": "Navigation",
+    "services": "Services",
+    "contact": "Contact",
+    "follow": "Follow us",
+    "rights": "All rights reserved.",
+    "credits": "Image credits"
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About us",
+      "title": "Engineering networks and road infrastructure.",
+      "lead": "ABC Construction is a construction company focused on external engineering networks and road infrastructure."
+    },
+    "who": {
+      "eyebrow": "Who we are",
+      "title": "A construction company focused on infrastructure.",
+      "text1": "ABC Construction carries out construction works in six areas: external sewerage networks, stormwater drainage systems, drinking water supply networks, road construction, curbstone installation and paving works.",
+      "text2": "These areas are closely connected: underground networks, road layers and finished surfaces are parts of one infrastructure. Working across all of them allows related works to be planned and carried out consistently.",
+      "text3": "Our work follows the approved design and applicable construction standards, with attention to quality at every stage."
+    },
+    "fields": {
+      "eyebrow": "Fields of work",
+      "title": "Six service areas",
+      "text": "Each area covers a specific part of infrastructure — below and above ground."
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "title": "From request to handover",
+      "text": "A clear sequence of steps keeps every project organised and transparent.",
+      "steps": {
+        "request": {
+          "title": "Request & consultation",
+          "text": "We review your request, the project documentation and your requirements."
+        },
+        "assessment": {
+          "title": "Assessment & planning",
+          "text": "We assess the site and the scope of work and plan resources and the schedule."
+        },
+        "execution": {
+          "title": "Construction works",
+          "text": "Works are carried out in accordance with the approved design and applicable standards."
+        },
+        "handover": {
+          "title": "Completion & handover",
+          "text": "Completed works are checked and handed over to the client."
+        }
+      }
+    }
+  },
+  "servicesPage": {
+    "hero": {
+      "eyebrow": "Services",
+      "title": "Infrastructure construction services",
+      "lead": "Six service areas covering external engineering networks and road infrastructure."
+    },
+    "indexLabel": "Jump to a service",
+    "listTitle": "All services",
+    "serviceLabel": "Service",
+    "serviceEyebrow": "Service"
+  },
+  "serviceDetail": {
+    "overviewEyebrow": "Overview",
+    "overview": "About this service",
+    "scope": "Scope of work",
+    "approach": "Our approach",
+    "approachText": "Works are planned and carried out in accordance with the approved design and applicable construction standards, with attention to quality and safety at every stage.",
+    "asideLabel": "Service actions",
+    "quoteTitle": "Request a quote for this service",
+    "quoteText": "Describe your project and the works you need — we will review your request.",
+    "otherServices": "Other services",
+    "relatedEyebrow": "Examples",
+    "related": "Related types of work",
+    "pager": "Service navigation",
+    "notFoundTitle": "Service not found",
+    "notFoundText": "The service you are looking for does not exist or has been moved."
+  },
+  "projectsPage": {
+    "hero": {
+      "eyebrow": "Projects",
+      "title": "Our work",
+      "lead": "Types of infrastructure works we carry out."
+    },
+    "listTitle": "Portfolio",
+    "notice": "The photographs on this page are illustrative and do not depict completed ABC Construction projects. Our project portfolio will be published soon.",
+    "filterLabel": "Filter by service",
+    "filterAll": "All",
+    "resultCount": "{{count}} items shown",
+    "emptyTitle": "No examples in this category yet",
+    "emptyText": "Examples for this service will be added soon."
+  },
+  "projectDetail": {
+    "eyebrow": "Type of work",
+    "notice": "This page presents a type of work using illustrative photographs. It does not describe a completed ABC Construction project.",
+    "category": "Service",
+    "type": "Status",
+    "typeValue": "Illustrative example",
+    "photos": "Photographs",
+    "photosValue": "Illustrative stock photography",
+    "aboutWork": "About this type of work",
+    "gallery": "Gallery",
+    "moreEyebrow": "More",
+    "more": "Other types of work",
+    "notFoundTitle": "Project not found",
+    "notFoundText": "The project you are looking for does not exist or has been moved."
+  },
+  "newsPage": {
+    "hero": {
+      "eyebrow": "News",
+      "title": "News & updates",
+      "lead": "Company news and updates from ABC Construction."
+    },
+    "listTitle": "Latest news",
+    "empty": {
+      "eyebrow": "Coming soon",
+      "title": "No news has been published yet",
+      "text": "Company news and project updates will be published here. In the meantime, explore our services or get in touch."
+    }
+  },
+  "newsDetail": {
+    "eyebrow": "News",
+    "notFoundTitle": "Article not found",
+    "notFoundText": "The article you are looking for does not exist or has been removed."
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Let's discuss your project",
+      "lead": "Send us a request — tell us about the works you need and the project location."
+    },
+    "info": {
+      "eyebrow": "Contact details",
+      "title": "Get in touch",
+      "text": "Use the form to send a request. Direct contact details will be published soon.",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "areas": "Our service areas"
+    },
+    "form": {
+      "eyebrow": "Request form",
+      "title": "Request a quote",
+      "intro": "Fill in the form and describe the works you need. Fields marked with * are required.",
+      "fullName": "Full name",
+      "companyName": "Company name",
+      "optional": "optional",
+      "phone": "Phone",
+      "email": "Email",
+      "serviceType": "Service",
+      "selectService": "Select a service",
+      "otherService": "Other / not sure",
+      "projectLocation": "Project location",
+      "message": "Message",
+      "requiredNote": "* Required fields",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "successTitle": "Thank you! Your request has been sent.",
+      "successText": "We will review it and contact you.",
+      "sendAnother": "Send another request",
+      "errorText": "Your request could not be sent right now. Please try again later.",
+      "errors": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a valid phone number.",
+        "minlength": "The text is too short.",
+        "maxlength": "The text is too long.",
+        "invalid": "Please check this field."
+      }
+    }
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Page not found",
+    "text": "The page you are looking for doesn't exist or has been moved.",
+    "home": "Back to home"
+  },
+  "credits": {
+    "eyebrow": "Legal",
+    "title": "Image credits",
+    "lead": "Photographs used on this website, their authors and licences.",
+    "photo": "Photo",
+    "author": "Author",
+    "license": "Licence",
+    "source": "Source",
+    "note": "All photographs on this website are illustrative images from Wikimedia Commons, used under their respective Creative Commons licences. They do not depict ABC Construction projects. Images were resized and compressed for web use."
+  },
+  "seo": {
+    "home": {
+      "title": "Infrastructure construction",
+      "description": "ABC Construction — external sewerage, stormwater drainage and drinking water supply networks, road construction, curbstone installation and paving works."
+    },
+    "about": {
+      "title": "About us",
+      "description": "ABC Construction is a construction company focused on external engineering networks and road infrastructure."
+    },
+    "services": {
+      "title": "Services",
+      "description": "Sewerage, stormwater drainage, water supply networks, road construction, curbstone installation and paving works."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Types of infrastructure works carried out by ABC Construction."
+    },
+    "news": {
+      "title": "News",
+      "description": "News and updates from ABC Construction."
+    },
+    "newsArticle": {
+      "title": "{{title}}",
+      "description": "{{excerpt}}"
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Request a quote from ABC Construction for infrastructure and road construction works."
+    },
+    "credits": {
+      "title": "Image credits",
+      "description": "Authors and licences of the photographs used on the ABC Construction website."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The requested page could not be found."
+    }
+  },
+  "images": {
+    "hero-night-excavator": "Yellow excavator working on a city street at night",
+    "intro-street-excavation": "Excavator digging a trench along a street",
+    "service-sewerage": "Stacked concrete sewer pipes",
+    "service-stormwater": "Workers guiding a large-diameter culvert pipe into an excavation",
+    "service-water-supply": "Worker preparing water supply pipes on site",
+    "service-road": "Aerial view of an asphalt paver and roller on a road",
+    "service-curbstone": "Worker installing curbstones beside a surveying instrument",
+    "service-paving": "Worker cutting a concrete paving stone",
+    "showcase-asphalt-paver": "Asphalt paver laying a new road surface",
+    "showcase-road-roller": "Road roller compacting fresh asphalt",
+    "showcase-excavator-night": "Excavator working at night on a road construction site",
+    "showcase-pipes": "Plastic pipes prepared for installation",
+    "showcase-street-works": "Road works on a city street",
+    "page-asphalt-truck": "Asphalt truck and paver on a residential street",
+    "page-pipes-detail": "Close-up of stacked pipes",
+    "page-street-paving": "Asphalt paving on an urban street"
+  }
+}

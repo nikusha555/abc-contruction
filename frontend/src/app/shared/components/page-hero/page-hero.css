@@ -1,0 +1,119 @@
+:host {
+  display: block;
+}
+
+.page-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 52vh + 6rem, 38rem);
+  padding-top: calc(var(--header-h) + 3rem);
+  padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  background-color: var(--color-black);
+  color: var(--color-white);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page-hero--large {
+  min-height: clamp(30rem, 62vh + 6rem, 46rem);
+}
+
+.page-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.page-hero__photo ::ng-deep img {
+  animation: slow-zoom 2.4s var(--ease-out) both;
+}
+
+.page-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(16 17 19 / 0.92) 0%,
+      rgb(16 17 19 / 0.72) 45%,
+      rgb(16 17 19 / 0.35) 100%
+    ),
+    linear-gradient(0deg, rgb(16 17 19 / 0.85) 0%, transparent 55%);
+}
+
+.page-hero__inner {
+  position: relative;
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+}
+
+.page-hero__content {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 62rem;
+  animation: rise-in 900ms var(--ease-out) both;
+}
+
+.page-hero__num {
+  color: var(--color-yellow);
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-hero__title {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  max-width: 20ch;
+}
+
+:host-context(:lang(ka)) .page-hero__title {
+  max-width: 26ch;
+}
+
+.page-hero__lead {
+  max-width: 58ch;
+  font-size: var(--fs-lead);
+  color: rgb(255 255 255 / 0.78);
+}
+
+.page-hero__rule {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(32vw, 420px);
+  height: 6px;
+  background: var(--color-yellow);
+}
+
+/* Breadcrumbs */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.62);
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.crumbs a {
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.crumbs a:hover {
+  color: var(--color-yellow);
+}
+
+.crumbs [aria-current='page'] {
+  color: var(--color-white);
+}
